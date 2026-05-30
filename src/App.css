@@ -1,0 +1,191 @@
+/* --- გლობალური პარამეტრები --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background-color: hsl(0, 100%, 74%); /* Coral/Red */
+  background-image: url('./assets/bg-intro-desktop.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+/* მთავარი კონტეინერი (ორი სვეტი) */
+.main-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  max-width: 1110px;
+  width: 100%;
+  align-items: center;
+}
+
+/* --- მარცხენა მხარე: ტექსტი --- */
+.intro-text {
+  color: #fff;
+}
+
+.intro-text h1 {
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 25px;
+}
+
+.intro-text p {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* --- მარჯვენა მხარე: ფორმის შეფუთვა --- */
+.form-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ზედა ლურჯი ბანერი */
+.promo-banner {
+  background-color: hsl(248, 32%, 49%); /* Blue */
+  color: #fff;
+  padding: 17px;
+  text-align: center;
+  border-radius: 8px;
+  font-size: 15px;
+  box-shadow: 0 8px 0px rgba(0, 0, 0, 0.15); /* ქვედა ჩრდილი დიზაინიდან */
+}
+
+.promo-banner strong {
+  font-weight: 700;
+}
+
+/* თეთრი ფორმის კონტეინერი */
+.signup-form {
+  background-color: #fff;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 8px 0px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ინპუტის ჯგუფი (ინპუტი + შეცდომის ტექსტი) */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 15px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: hsl(249, 10%, 26%);
+  border: 1px solid #dedede;
+  border-radius: 5px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.input-group input:focus {
+  border-color: hsl(249, 10%, 26%);
+}
+
+/* პლეისჰოლდერის ფერი */
+.input-group input::placeholder {
+  color: #a6a6a6;
+  font-weight: 500;
+}
+
+/* --- შეცდომის (Error) სტილები --- */
+
+/* წითელი ბორდერი და ექსკლამაციის აიქონი მარჯვნივ */
+.input-group input.error-border {
+  border: 2px solid hsl(0, 100%, 74%);
+  color: hsl(0, 100%, 74%);
+  background-image: url('./assets/icon-error.svg');
+  background-repeat: no-repeat;
+  background-position: right 20px center; /* განლაგება მარჯვნიდან 20 პიქსელში */
+}
+
+/* შეცდომის ტექსტი ინპუტის ქვემოთ */
+.error-msg {
+  color: hsl(0, 100%, 74%);
+  font-size: 11px;
+  font-style: italic;
+  font-weight: 500;
+  text-align: right;
+  margin-top: 6px;
+}
+
+/* --- ღილაკი და ქვედა ტექსტი --- */
+.submit-btn {
+  background-color: hsl(154, 59%, 51%); /* Green */
+  color: #fff;
+  border: none;
+  padding: 15px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: inset 0 -3px 0px rgba(0, 0, 0, 0.2); /* ღილაკის შიდა მუქი ჩრდილი */
+  transition: background-color 0.2s ease;
+}
+
+.submit-btn:hover {
+  background-color: #77dcaf; /* ოდნავ ღია მწვანე ჰოვერზე */
+}
+
+.terms-text {
+  color: hsl(246, 25%, 77%);
+  font-size: 11px;
+  text-align: center;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.terms-text span {
+  color: hsl(0, 100%, 74%);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* --- მედია ქუერი მობილურებისთვის --- */
+@media (max-width: 768px) {
+  body {
+    background-image: url('./assets/bg-intro-mobile.png');
+    padding: 20px;
+  }
+
+  .main-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .intro-text h1 {
+    font-size: 28px;
+  }
+
+  .intro-text p {
+    font-size: 16px;
+  }
+
+  .signup-form {
+    padding: 20px;
+  }
+}
